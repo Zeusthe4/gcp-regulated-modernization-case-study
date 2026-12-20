@@ -88,4 +88,4 @@ Product capabilities, limits, and names change, and regulatory expectations depe
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Copyright (c) 2026 Brandon Mitchell. Released under the [MIT License](LICENSE).
