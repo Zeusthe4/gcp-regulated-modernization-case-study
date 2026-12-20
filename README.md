@@ -1,4 +1,4 @@
-# 00. Larkspur Community Credit Union: the case study
+# 00. Larkspur Community Credit Union: The Case Study
 
 > This is a fictional scenario that I wrote for this project. It is not an official Google case study.
 
