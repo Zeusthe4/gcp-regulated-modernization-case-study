@@ -1,91 +1,87 @@
-# GCP Regulated Modernization Case Study: Larkspur Community Credit Union
+# 06. Cost and risk
 
-![Google Cloud](https://img.shields.io/badge/Google%20Cloud-Regulated%20Modernization-4285F4?logo=googlecloud&logoColor=white)
-![Type](https://img.shields.io/badge/type-architecture%20documentation-lightgrey)
-![Scenario](https://img.shields.io/badge/scenario-fictional-orange)
+## Cost model
 
-A modernization design for **Larkspur Community Credit Union**, a fictional regional credit union that must close its disaster recovery data center in 24 months, stop its digital banking outages, replace overnight fraud detection with near-real-time scoring, and satisfy examiners on resilience and third-party risk, all **without putting its core banking system at risk**. The design covers hybrid connectivity, an API layer around a retained core, real-time fraud scoring with governed AI, a managed analytics platform, retention-controlled document storage, cloud-based disaster recovery, and an exit plan for the cloud provider itself.
+Prices change, so this document deliberately contains no price figures. Use it as a worksheet: fill it from the Google Cloud Pricing Calculator and a 60-day measured baseline (assumption A13), and record the date of each quote.
 
-> **About this repository.** Larkspur Community Credit Union is a fictional organization that I invented for this portfolio project. It is **not** an official Google exam case study and has no affiliation with Google. Any resemblance to a real organization is coincidental. I wrote the scenario in [docs/00-case-study.md](docs/00-case-study.md) in the style of the exam case studies, then analyzed it as an architect would. The scenario states some facts and leaves others open on purpose, so every figure I added beyond those facts is a **labeled assumption** (see [docs/01-requirements-and-assumptions.md](docs/01-requirements-and-assumptions.md)). Regulatory references are general and must be confirmed with compliance counsel. Product details were written in December 2026 and should be verified against current Google Cloud documentation.
+### Cost drivers
 
-
----
-
-## The scenario in brief
-
-Larkspur serves about 450,000 members through 62 branches. Its core banking platform runs on a vendor-certified midrange system in an owned data center, with a slow-to-fail-over replica in a second, leased data center whose lease ends in 24 months. Online and mobile banking fails on paydays and at month-end. Fraud detection runs overnight on fixed rules while losses rise. Examiners have asked for better disaster recovery testing and clearer third-party risk and exit documentation. Leadership wants to modernize, but not at the expense of the core.
-
-## Recommendation at a glance
-
-| Area | Decision |
-|---|---|
-| Core banking | Retain the core and protect it behind an API layer, instead of migrating or replacing it now. Revisit at contract renewal using documented criteria |
-| Core disaster recovery | Move the core's replica from the leased data center to a carrier-neutral colocation facility with Interconnect access, so the leased site can close |
-| Connectivity | Redundant, diverse Interconnect paths with HA VPN as an emergency path, and Network Connectivity Center with SD-WAN to replace MPLS at 62 branches |
-| API layer | Apigee in front of the core, with rate limiting, authentication, and a stand-in mode that keeps balances readable if the core is unavailable |
-| Digital banking | Replatform the middleware to GKE with canary cutover by member cohort and zero-downtime releases |
-| Fraud | Event streaming with Pub/Sub and Dataflow, interpretable models on Vertex AI, shadow mode before enforcement, and the existing rules engine kept as a fallback |
-| Analytics | BigQuery with column-level security, Dataplex lineage, and parallel runs until regulatory reports match |
-| Documents | Cloud Storage with locked retention policies, legal holds, and customer-managed keys |
-| Security | Customer-managed keys backed by HSM, US-only locations, Access Transparency, VPC Service Controls, and continuous compliance evidence |
-| Third-party risk | A documented exit plan, open data formats, portable workloads, and no multi-cloud for its own sake |
-| AI governance | Model inventory, explainability, fair lending testing, human review, and full decision logging |
-
-## Documents
-
-| Document | What it covers |
-|---|---|
-| [00 The case study](docs/00-case-study.md) | The fictional scenario, written in the style of the exam case studies |
-| [01 Requirements and assumptions](docs/01-requirements-and-assumptions.md) | Requirements with IDs, gaps, change windows, and my assumptions |
-| [02 Current state](docs/02-current-state.md) | Existing environment, pain points, and a diagram |
-| [03 Target architecture](docs/03-target-architecture.md) | Diagrams, service choices, recovery targets, AI governance, and Well-Architected mapping |
-| [04 Migration plan](docs/04-migration-plan.md) | Dispositions, phases, cutover patterns, validation, and rollback |
-| [05 Security and compliance](docs/05-security-compliance.md) | Regulatory alignment, controls, third-party risk and exit planning, and AI security |
-| [06 Cost and risk](docs/06-cost-and-risk.md) | Total cost of ownership model, KPIs, and risk register |
-| [07 Design decisions](docs/07-design-decisions.md) | Why each service was chosen over its alternatives, and the open core decision |
-
-## Requirements traceability
-
-| Requirement | Design element | Where |
+| Category | Main drivers | Notes |
 |---|---|---|
-| BR1 Digital banking availability | GKE, canary releases, stand-in mode, SLOs | docs/03 |
-| BR2 Resilience, third-party risk, exit planning | DR design, exit plan, evidence pipeline | docs/03, docs/05 |
-| BR3 Reduce fraud losses | Streaming features, Vertex AI scoring, shadow mode | docs/03 |
-| BR4 Modernize without risking the core | Retain and encapsulate behind Apigee | docs/03, docs/07 |
-| BR5 Close the DR data center | Core replica in colocation, cloud DR for everything else | docs/03, docs/04 |
-| BR6 Faster feature delivery | CI/CD, blue/green, feature flags | docs/03, docs/04 |
-| BR7 Better member service | Contact center assistant with human oversight | docs/03, docs/05 |
-| BR8 Data protection and audit readiness | Controls, keys, continuous evidence | docs/05 |
-| BR9 Responsible analytics | AI governance, explainability, fair lending testing | docs/03, docs/05 |
-| TR1 Connectivity | Diverse Interconnect, HA VPN, SD-WAN | docs/03 |
-| TR2 Protect the core with APIs | Apigee facade | docs/03 |
-| TR3, TR4 Streaming and near-real-time fraud | Pub/Sub, Dataflow, Vertex AI | docs/03 |
-| TR5 Digital banking platform | GKE with autoscaling and zero-downtime deploys | docs/03, docs/04 |
-| TR6 Data warehouse | BigQuery with lineage and parallel runs | docs/03, docs/04 |
-| TR7 Documents with retention | Locked retention, holds, CMEK | docs/03, docs/05 |
-| TR8 Cloud disaster recovery | Backup and DR, two US regions, tested failover | docs/03 |
-| TR9 Key control and US residency | Cloud KMS and HSM, location policy | docs/05 |
-| TR10 Compliance as code | Terraform, policy checks, evidence collection | docs/05 |
-| TR11 Observability | SLOs, burn-rate alerts, on-call | docs/03, docs/06 |
-| TR12 AI governance | Inventory, validation, explainability, oversight | docs/03, docs/05 |
+| Connectivity | Interconnect ports and attachments, provider fees, HA VPN, SD-WAN licenses and circuits | Fixed costs, partly offset by retiring MPLS |
+| Compute | GKE nodes, Cloud Run usage, Compute Engine for rehosted VMs | Autoscaling and committed use discounts reduce spend |
+| API management | Apigee edition and API traffic | Priced differently from compute, so model it separately |
+| Streaming and AI | Pub/Sub volume, Dataflow workers, online prediction endpoints, training jobs, feature serving | Endpoints incur cost while running, so right-size them |
+| Analytics | BigQuery storage and compute, using on-demand or capacity-based pricing | Choose based on predictable load |
+| Storage | Cloud Storage by class and location, backups, snapshots | Document retention drives long-term growth |
+| Security and compliance | HSM keys, Security Command Center tier, Access Transparency support package, logging volume and retention | Long audit retention raises log storage cost |
+| Colocation | Space, power, and cross-connects for the core replica | Replaces the leased data center cost |
+| Migration project | Labor, parallel running, training, and testing | Temporary overlap cost is real and should be budgeted |
+| Retained on-premises | Primary data center, core platform support, telephony | Continues until the core strategy changes |
 
-## Objective coverage
+### Five-year total cost of ownership worksheet
 
-| Guide objective | Where it shows up |
+Compare staying in two data centers with moving as designed.
+
+| Line item | Stay (5 years) | Move (5 years) | Notes |
+|---|---|---|---|
+| Leased DR data center | | | Lease renewal versus closure |
+| Hardware refresh | | | Servers, storage, network |
+| Colocation for the core replica | | | Move scenario only |
+| Cloud run costs | | | Compute, data, AI, security |
+| Connectivity | | | MPLS versus SD-WAN and Interconnect |
+| Software licenses and support | | | Including any changes from moving |
+| Staffing and training | | | Retraining and new skills |
+| Migration project | | | One-time |
+| Outage and fraud loss impact | | | Estimate using baseline incident and loss data |
+| Compliance and audit effort | | | Manual versus continuous evidence |
+
+### Optimization levers
+
+| Lever | Effect |
 |---|---|
-| 1.1 Business requirements, workload disposition, KPIs, cost | docs/01, docs/04, docs/06 |
-| 1.2 Technical requirements, HA, backup and recovery | docs/03 |
-| 1.3 Network, storage, and compute design | docs/03, docs/07 |
-| 1.4 Migration plan, license and financial impact | docs/04, docs/06 |
-| 2.1 Hybrid networking | docs/03 |
-| 3.1 and 3.2 Security, compliance, and securing AI | docs/05 |
-| 4.1 and 4.2 DR, change management, CI/CD | docs/03, docs/04 |
-| 6.2 Observability and alerting | docs/03, docs/06 |
+| Committed use discounts for steady compute | Lower unit cost for baseline load |
+| Autoscaling with scheduled scale-up before paydays | Pay for peak capacity only when needed |
+| Cache read traffic at the API layer | Fewer requests to the core and the cloud backend |
+| Storage lifecycle and retention-aware tiering | Cheaper classes for older documents, within retention rules |
+| BigQuery partitioning, clustering, and capacity commitments | Lower query cost |
+| Right-sizing prediction endpoints and batch-scoring non-urgent analytics | Control AI spend |
+| Log exclusions for noisy data and tiered log retention | Reduce logging cost without losing audit logs |
+| Budgets, labels per workload, and monthly FinOps reviews | Early detection of overruns |
+| Retiring MPLS circuits as SD-WAN is adopted | Network savings |
 
-## Notes on accuracy
+## Success metrics (KPIs)
 
-Product capabilities, limits, and names change, and regulatory expectations depend on the institution's charter and examiners. Verify anything you rely on in current documentation and with compliance counsel. Prices are intentionally left out and replaced with a cost model to be filled from the Google Cloud Pricing Calculator on the date of use.
+| Objective | Metric | Target |
+|---|---|---|
+| Availability | Digital banking availability and payday error rate | Set with the business, for example 99.95 percent monthly |
+| Speed | Release frequency and lead time | Weekly releases |
+| Resilience | DR test recovery time versus target per tier | Meets or beats each tier target |
+| Fraud | Fraud loss rate, false-decline rate, time from event to decision, analyst review time | Improvement against baseline, measured in shadow mode before enforcement |
+| Model risk | Models with current validation, drift alerts handled, fair lending test results | 100 percent of production models validated |
+| Compliance | Time to produce audit evidence, open examiner observations | Evidence in hours, observations closed |
+| Member service | Average handle time and member satisfaction | Improvement against baseline |
+| Cost | Cost per active member and total cost against the TCO model | Savings target set after baseline |
 
-## License
+## Risk register
 
-Released under the [MIT License](LICENSE).
+| ID | Risk | Likelihood | Impact | Mitigation | Contingency |
+|---|---|---|---|---|---|
+| R1 | Examiners raise concerns about the cloud approach or exit plan | Medium | High | Early engagement, documented due diligence, tested exit plan | Adjust scope or sequence, add compensating controls |
+| R2 | Core vendor will not certify the replica or integration approach | Medium | High | Get written positions in phase 0 | Keep the leased site longer or select another certified hosting option |
+| R3 | Digital banking cutover causes member-facing incidents | Medium | High | Shadow traffic, cohort rollout, payday-aware windows, rehearsed rollback | Route back to the legacy platform |
+| R4 | Regulatory reports differ between old and new warehouses | Medium | High | Parallel runs for two cycles, line-by-line reconciliation | Keep reporting on the old warehouse |
+| R5 | Fraud model increases false declines or misses new fraud patterns | Medium | High | Shadow mode, staged enforcement, rules fallback, drift monitoring | Roll back to the rules engine |
+| R6 | Fair lending or bias finding on a credit-related model | Low to medium | High | Interpretable models, pre-deployment testing, human decisions on adverse actions | Withdraw or retrain the model |
+| R7 | Core DR failover test fails near the lease end | Medium | High | Early test schedule, a pre-negotiated short extension | Extend the lease until the test passes |
+| R8 | Provider outage or concentration risk | Low | High | Multi-region, diverse connectivity, stand-in mode, colocation core | Invoke the stressed exit plan procedures |
+| R9 | Cost overrun from parallel running and AI endpoints | Medium | Medium | Budgets and alerts, right-sizing, phased AI rollout | Throttle non-critical workloads |
+| R10 | Skills gap in Kubernetes, IaC, and SRE | Medium | Medium | Training, pairing, phased scope | Temporary specialist support |
+| R11 | Data leakage through contact center AI | Low | High | Redaction, access checks, advisory-only assistant, Model Armor | Disable the assistant |
+| R12 | Audit evidence gaps | Medium | Medium | Continuous evidence pipeline, control owners | Manual evidence collection for the affected period |
+| R13 | Interconnect or provider failure isolates the cloud from the core | Low | High | Diverse paths and provider diversity, HA VPN, stand-in mode | Operate in stand-in mode while restoring connectivity |
+| R14 | Stand-in mode shows stale balances and causes member confusion | Medium | Medium | Clear timestamps, limited actions, member communications | Disable stand-in actions beyond read-only |
+
+## Rollback summary
+
+Each phase keeps the previous state operational until its gate is met. Data migrations leave the source untouched, the digital cutover can route back at the load balancer, fraud scoring can fall back to the rules engine, and the leased data center stays available until the core failover test passes.
