@@ -6,7 +6,7 @@
 
 A modernization design for **Larkspur Community Credit Union**, a fictional regional credit union that must close its disaster recovery data center in 24 months, stop its digital banking outages, replace overnight fraud detection with near-real-time scoring, and satisfy examiners on resilience and third-party risk, all **without putting its core banking system at risk**. The design covers hybrid connectivity, an API layer around a retained core, real-time fraud scoring with governed AI, a managed analytics platform, retention-controlled document storage, cloud-based disaster recovery, and an exit plan for the cloud provider itself.
 
-> **About this repository.** Larkspur Community Credit Union is a fictional organization that I invented for this portfolio project. It is **not** an official Google exam case study and has no affiliation with Google. Any resemblance to a real organization is coincidental. I wrote the scenario in [docs/00-case-study.md](docs/00-case-study.md) in the style of the exam case studies, then analyzed it as an architect would. The scenario states some facts and leaves others open on purpose, so every figure I added beyond those facts is a **labeled assumption** (see [docs/01-requirements-and-assumptions.md](docs/01-requirements-and-assumptions.md)). Regulatory references are general and must be confirmed with compliance counsel. Product details were written in December 2026 and should be verified against current Google Cloud documentation.
+> **About this repository.** Larkspur Community Credit Union is a fictional organization that I invented for this portfolio project. It is **not** an official Google exam case study and has no affiliation with Google. Any resemblance to a real organization is coincidental. I wrote the scenario in [docs/00-case-study.md](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/blob/docs/00-case-study/README.md) in the style of the exam case studies, then analyzed it as an architect would. The scenario states some facts and leaves others open on purpose, so every figure I added beyond those facts is a **labeled assumption** (see [docs/01-requirements-and-assumptions.md](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/blob/docs/01-requirements-and-assumptions/README.md)). Regulatory references are general and must be confirmed with compliance counsel. Product details were written in December 2026 and should be verified against current Google Cloud documentation.
 
 
 ---
@@ -35,7 +35,7 @@ Larkspur serves about 450,000 members through 62 branches. Its core banking plat
 
 | Document | What it covers |
 |---|---|
-| [00 The case study](docs/00-case-study.md) | The fictional scenario, written in the style of the exam case studies |
+| [00 The case study](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/blob/docs/00-case-study/README.md)| The fictional scenario, written in the style of the exam case studies |
 | [01 Requirements and assumptions](docs/01-requirements-and-assumptions.md) | Requirements with IDs, gaps, change windows, and my assumptions |
 | [02 Current state](docs/02-current-state.md) | Existing environment, pain points, and a diagram |
 | [03 Target architecture](docs/03-target-architecture.md) | Diagrams, service choices, recovery targets, AI governance, and Well-Architected mapping |
