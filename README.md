@@ -1,6 +1,6 @@
 # 01. Requirements, change windows, and assumptions
 
-The scenario is in [00-case-study.md](00-case-study.md). This document gives each requirement an ID so the design can be traced back to it.
+The scenario is in [00-case-study.md](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/tree/docs/00-case-study) This document gives each requirement an ID so the design can be traced back to it.
 
 ## Business requirements
 
