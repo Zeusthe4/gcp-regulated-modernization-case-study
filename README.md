@@ -36,13 +36,13 @@ Larkspur serves about 450,000 members through 62 branches. Its core banking plat
 | Document | What it covers |
 |---|---|
 | [00 The case study](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/blob/docs/00-case-study/README.md)| The fictional scenario, written in the style of the exam case studies |
-| [01 Requirements and assumptions](docs/01-requirements-and-assumptions.md) | Requirements with IDs, gaps, change windows, and my assumptions |
-| [02 Current state](docs/02-current-state.md) | Existing environment, pain points, and a diagram |
-| [03 Target architecture](docs/03-target-architecture.md) | Diagrams, service choices, recovery targets, AI governance, and Well-Architected mapping |
-| [04 Migration plan](docs/04-migration-plan.md) | Dispositions, phases, cutover patterns, validation, and rollback |
-| [05 Security and compliance](docs/05-security-compliance.md) | Regulatory alignment, controls, third-party risk and exit planning, and AI security |
-| [06 Cost and risk](docs/06-cost-and-risk.md) | Total cost of ownership model, KPIs, and risk register |
-| [07 Design decisions](docs/07-design-decisions.md) | Why each service was chosen over its alternatives, and the open core decision |
+| [01 Requirements and assumptions](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/tree/docs/01-requirements-and-assumptions) | Requirements with IDs, gaps, change windows, and my assumptions |
+| [02 Current state](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/tree/docs/02-current-state) | Existing environment, pain points, and a diagram |
+| [03 Target architecture](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/tree/docs/03-target-architecture) | Diagrams, service choices, recovery targets, AI governance, and Well-Architected mapping |
+| [04 Migration plan](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/tree/docs/04-migration-plan) | Dispositions, phases, cutover patterns, validation, and rollback |
+| [05 Security and compliance](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/tree/docs/05-security-compliance) | Regulatory alignment, controls, third-party risk and exit planning, and AI security |
+| [06 Cost and risk](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/tree/docs/06-cost-and-risk) | Total cost of ownership model, KPIs, and risk register |
+| [07 Design decisions](https://github.com/Zeusthe4/gcp-regulated-modernization-case-study/tree/docs/07-design-decisions) | Why each service was chosen over its alternatives, and the open core decision |
 
 ## Requirements traceability
 
